@@ -1,3 +1,4 @@
 .devcontainer/git-config.sh
 .DS_*
 src/build
+.devcontainer
