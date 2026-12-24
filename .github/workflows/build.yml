@@ -1,0 +1,38 @@
+name: build
+
+# Compile check only: GitHub runners have no GPU, so a green run does not mean correct results.
+on:
+    push:
+        branches: [main]
+    pull_request:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: build-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    compile:
+        runs-on: ubuntu-latest
+        timeout-minutes: 30
+        # Same CUDA version as on Lichtenberg (module cuda/12.9).
+        container: nvidia/cuda:12.9.1-devel-ubuntu24.04
+        steps:
+            - name: Install build tools
+              run: |
+                  apt-get update
+                  apt-get install -y --no-install-recommends g++ cmake
+
+            - uses: actions/checkout@v4
+
+            - name: Configure
+              run: |
+                  libcudacxx_config="$(find /usr/local/cuda/ -name libcudacxx-config.cmake -print -quit)"
+                  cmake -S src -B build -DCMAKE_BUILD_TYPE=Release \
+                      -Dlibcudacxx_DIR="$(dirname "$libcudacxx_config")"
+
+            - name: Build
+              run: cmake --build build -j "$(nproc)"
