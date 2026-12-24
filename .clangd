@@ -1,0 +1,21 @@
+# clangd reads the nvcc command line from compile_commands.json but does not know
+# the nvcc-only flags. This file affects the editor only, never the build.
+CompileFlags:
+    Add:
+        - -isystem
+        - /pmpp_final_project/.devcontainer/clangd-stubs
+    Remove:
+        - -forward-unknown-to-host-compiler
+        - --generate-code=*
+        - --default-stream=*
+        - --extended-lambda
+        - --expt-relaxed-constexpr
+        - -Xptxas=*
+---
+If:
+    PathMatch: .*\.cu$
+CompileFlags:
+    Add:
+        - --cuda-path=/usr/local/cuda
+        - --cuda-host-only
+        - --no-cuda-version-check

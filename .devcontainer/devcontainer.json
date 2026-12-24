@@ -1,0 +1,8 @@
+{
+    "name": "pmpp group 18",
+    "build": { "dockerfile": "Dockerfile", "context": "." },
+    "workspaceFolder": "/pmpp_final_project",
+    "workspaceMount": "source=${localWorkspaceFolder},target=/pmpp_final_project,type=bind",
+    "remoteUser": "root",
+    "postCreateCommand": "bash /pmpp_final_project/.devcontainer/git-config.sh && cmake -S /pmpp_final_project/src -B /pmpp_final_project/src/build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_PROJECT_INCLUDE=/pmpp_final_project/.devcontainer/clangd.cmake -Dlibcudacxx_DIR=/usr/local/cuda/targets/sbsa-linux/lib/cmake/libcudacxx"
+}
