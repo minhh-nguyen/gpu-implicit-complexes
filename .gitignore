@@ -4,3 +4,4 @@ src/build
 .devcontainer
 src/.*
 .Trash-*
+draft/
