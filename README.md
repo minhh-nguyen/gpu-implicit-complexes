@@ -1,6 +1,6 @@
 # GPU-accelerated implicit complexes
 
-PMPP final project, group 18. We implement adaptive tetrahedral grid refinement in CUDA, based on
+We implement adaptive tetrahedral grid refinement in CUDA, based on
 Ju et al., _Adaptive grid generation for discretizing implicit complexes_ (ACM TOG 2024).
 
 The project gives a bonus of up to 2/3 of a grade (only if the exam is passed). Supervisor:
